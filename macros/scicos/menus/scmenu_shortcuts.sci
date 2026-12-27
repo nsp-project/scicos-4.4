@@ -12,7 +12,23 @@ function scmenu_shortcuts()
   if Cmenu<>'Quit' then
     %okay=%f
     if Cmenu<>"" then
+      // a menu gives the action name ('scmenu_delete') while the table
+      // contains labels ('Delete'): compare the action names.
       %koko=find(%scicos_short(:,2)==Cmenu)
+      if isempty(%koko) then
+	%act=find(%cor_item_exec(:,1)==Cmenu)
+	if ~isempty(%act) then
+	  %act=%cor_item_exec(%act(1),2)
+	  for %Y=1:size(%scicos_short,1)
+	    %i=find(%cor_item_exec(:,1)==%scicos_short(%Y,2))
+	    if ~isempty(%i) then
+	      if %cor_item_exec(%i(1),2)==%act then %koko=%Y;end
+	    end
+	  end
+	end
+      else
+	%koko=%koko($)
+      end
       if ~isempty(%koko) then
 	txt=x_mdialog(['Edit the short cut (a-z)';'only lower case letters allowed'],
 	%scicos_short(%koko,2),%scicos_short(%koko,1))
@@ -27,6 +43,9 @@ function scmenu_shortcuts()
 	  elseif ascii(txt)>122|ascii(txt)<97 then
 	    message(txt+' is not in a-z')
 	  else
+	    // %scicos_short may be inherited from an upper level (super block):
+	    // copy it locally before changing one of its elements.
+	    %scicos_short=%scicos_short;
 	    %scicos_short(%koko,1)=txt;%okay=%t;
 	  end
 	end
