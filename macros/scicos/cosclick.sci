@@ -204,6 +204,7 @@ function [btn,%pt,win,Cmenu]=cosclick()
 //
   global Scicos_commands
   global scicos_dblclk
+  global %scicos_keys
 
   Cmenu_orig=Cmenu
   Cmenu="";%pt=[];btn=0;
@@ -380,11 +381,11 @@ function [btn,%pt,win,Cmenu]=cosclick()
     elseif or(btn==[2 5]) then
       cmd='Cmenu='"Popup'"';
     elseif (btn>=32) & (btn<288)
-      if exists('%scicos_short') then //Search in %scicos_short the assiocated menu
-        ind=find(ascii(btn)==%scicos_short(:,1))
+      if ~isempty(%scicos_keys) then //Search in %scicos_keys the assiocated menu
+        ind=find(ascii(btn)==%scicos_keys(:,1))
         if ~isempty(ind) then
           ind=ind($)
-          cmd='Cmenu='''+%scicos_short(ind,2)+''''
+          cmd='Cmenu='''+%scicos_keys(ind,2)+''''
         else
           cmd='Cmenu=''SelectLink'''
         end
@@ -483,7 +484,11 @@ function [btn,%pt,win,Cmenu]=cosclick()
     if (btn==1003) | (btn==2003)| (btn==2000) then
       Cmenu='CtrlSelect'
     else
-      Cmenu=%tableau(min(100,btn-31));
+      Cmenu='';
+      if btn<127 && ~isempty(%scicos_keys) then
+	ind=find(ascii(btn)==%scicos_keys(:,1))
+	if ~isempty(ind) then Cmenu=%scicos_keys(ind($),2);end
+      end
       if Cmenu=="" then %pt=[];end
     end
   end

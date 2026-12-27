@@ -40,17 +40,11 @@ function [scs_m,newparameters,needcompile,edited]=scicos(scs_m,menus)
     //
     modelica_libs=unique(modelica_libs);
     newblocks=[]; //table of added functions in pal_mode
-    ok = execstr('load(''.scicos_short'')',errcatch=%t)  //keyboard shortcuts
-    if ~ok then
-      lasterror(); //clear the error message stack
-    end
     // menus actions
     %cor_item_exec=scicos_menu_prepare();
     // keyboard definiton
-    %tableau=smat_create(1,100,"");
-    for %Y=1:size(%scicos_short,1)
-      %tableau(-31+ascii(%scicos_short(%Y,1)))=%scicos_short(%Y,2);
-    end
+    global %scicos_keys
+    %scicos_keys=scicos_shortcuts_load(%scicos_short);
   end
 
   %diagram_open=%t   //default choice
@@ -373,7 +367,7 @@ function [scs_m,newparameters,needcompile,edited]=scicos(scs_m,menus)
       // clear all globals defore leaving
       clearglobal Clipboard
       clearglobal Scicos_commands
-      clearglobal %tableau
+      clearglobal %scicos_keys
       clearglobal %scicos_navig
       clearglobal %diagram_path_objective
       close_inactive_windows(inactive_windows,[]);
