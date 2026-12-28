@@ -41,7 +41,7 @@ function [x,y,typ]=WhileIterator(job,arg1,arg2)
     while %t do
       [ok,nbre_iter,w_typ,resetstate,ext_out,iter_dtype,exprs]=..
 	  getvalue('While Iterator parameters',..
-		   ['Number of Iteration (-1 : unlimited)';
+		   ['Number of Iterations (-1 : unlimited)';
 		    'While type (1=while 0=do while)';
 		    'State when starting (0=held 1=reset)';
 		    'Show iteration variable(0=No 1=Yes)';
@@ -55,7 +55,7 @@ function [x,y,typ]=WhileIterator(job,arg1,arg2)
       elseif and(iter_dtype<>[1,3,4,5]) then 
 	message('Data type must be one three four five');ok=%f;
       elseif ((nbre_iter<-1)|(nbre_iter<>floor(nbre_iter))) then 
-	message(['Number of Iteration must be:';'  * an integer greater than 0';' * -1']);ok=%f;
+	message(['Number of Iterations must be:';'  * an integer greater than 0';' * -1']);ok=%f;
       elseif and(resetstate<>[0,1]) then 
 	message('State when starting must be zero or one');ok=%f; 
       end
