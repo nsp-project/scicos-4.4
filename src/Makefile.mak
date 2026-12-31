@@ -53,7 +53,10 @@ OBJS = $(OBJSC)
 
 # extra libraries needed for linking 
 # it is mandatory on win32 to give this extra argument.
-OTHERLIBS=`$(PKG_CONFIG) $(GTK_PKG) --libs` $(LAPACK_LIBS) $(BLAS_LIBS) 
+OTHERLIBS=`$(PKG_CONFIG) $(GTK_PKG) --libs` $(SNDFILE_LINK) $(LAPACK_LIBS) $(BLAS_LIBS)
+
+# empty when libsndfile is not installed (see blocks/soundfile.c)
+SNDFILE_LINK=$(shell $(PKG_CONFIG) --silence-errors --libs sndfile)
 include $(SCIDIR)/config/Makeso.incl
 
 

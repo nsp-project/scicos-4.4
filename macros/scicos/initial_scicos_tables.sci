@@ -516,7 +516,7 @@ function H1=scicos_default_palettes()
 
   H.Sources = list('CONST_m','GENSQR_f','RAMP',
        'RAND_m','RFILE_f',
-       'CLKINV_f', 'CURV_f',  'INIMPL_f', 'READAU_f',
+       'CLKINV_f', 'CURV_f',  'INIMPL_f', 'READAU_f', 'READSND',
        'SAWTOOTH_f', 'STEP_FUNCTION',
        'CLOCK_c', 'GENSIN_f', 'IN_f',   'READC_f',
        'TIME_f', 'Modulo_Count','Sigbuilder','Counter',
@@ -529,7 +529,7 @@ function H1=scicos_default_palettes()
        'OUTIMPL_f',
        'CLKOUTV_f',  'CEVENTSCOPE',
        'OUT_f',      'WFILE_f',
-       'CFSCOPE',   'WRITEAU_f',
+       'CFSCOPE',   'WRITEAU_f', 'WRITESND',
        'CSCOPXY3D',   'CANIMXY3D',
        'CMATVIEW',      'CMAT3D',
        'TOWS_c','BUSOUT_f','ACTUATOR_f',
