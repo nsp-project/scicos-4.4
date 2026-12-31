@@ -249,6 +249,8 @@ function [ok,%tcur,%cpr,alreadyran,needcompile,%state0,solver]=do_run(%cpr)
     end
     ok=%f
   end
+  // display blocks may have changed the current window
+  xset('window',curwin);
   scicos_set_stop_sensitivity(%f);
   nsp_clear_queue()
   resume(needreplay);
