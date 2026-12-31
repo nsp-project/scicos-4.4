@@ -106,7 +106,7 @@ void create_scicos_about(void)
 			 "version", SCICOS_VERSION,
 			 "copyright", "(C) 2004-2017 The Scicos Team",
 			 "license", license,
-			 "website", "http://nsp-project.github.io/scicos",
+			 "website", "http://nsp-project.github.io/scicos-web",
 			 "authors", authors,
 #if 0
 			 "documenters", documentors,
