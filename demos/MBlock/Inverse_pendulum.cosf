@@ -1972,10 +1972,10 @@ H__0=hash_create(17);
            "equation";
            "J=m*l*l/12;";
            "der(theta)=omega;";
-           "(J+m*l^2/4)*der(omega)+m*l*der(v)*cos(theta-ph)/2-m*l*g*sin(theta)/2=0;";
+           "(J+m*l^2/4)*der(omega)+m*l*der(v)*cos(theta+ph)/2-m*l*g*sin(theta)/2=0;";
            "";
            "der(z)=v;";
-           "der(v)*(M+m)+m*l*der(omega)*cos(theta-ph)/2-m*l*omega*omega*sin(theta-ph)/2=u-(M+m)*g*sin(ph);";
+           "der(v)*(M+m)+m*l*der(omega)*cos(theta+ph)/2-m*l*omega*omega*sin(theta+ph)/2=u-(M+m)*g*sin(ph);";
            "";
            "";
            "end Pendulum;" ]

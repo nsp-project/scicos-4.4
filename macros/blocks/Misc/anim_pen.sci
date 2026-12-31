@@ -28,7 +28,8 @@ function [blocks] = anim_pen(blocks,flag)
     // arc 
     xfarc(XY(1,2),XY(2,2),rcirc,rcirc,0,360*64,color=2) //wheel
     // segments 
-    XY=S*[x,x+plen*sin(theta);0,0+plen*cos(theta)]//pendulum
+    // theta is measured from the vertical: only the pivot follows the slope
+    XY=S*[x,x;0,0]+[0,plen*sin(theta);0,plen*cos(theta)]//pendulum
     xsegs(XY(1,:),XY(2,:),style=2)
     
   elseif flag==2 then
@@ -51,7 +52,8 @@ function [blocks] = anim_pen(blocks,flag)
     // arc 
     xfarc(XY(1,2),XY(2,2),rcirc,rcirc,0,360*64,color=2); //wheel
     // segments 
-    XY=S*[x,x+plen*sin(theta);0,0+plen*cos(theta)];//pendulum
+    // theta is measured from the vertical: only the pivot follows the slope
+    XY=S*[x,x;0,0]+[0,plen*sin(theta);0,plen*cos(theta)];//pendulum
     xsegs(XY(1,:),XY(2,:),style=2);
     F=get_figure(win);
     F.invalidate[];
