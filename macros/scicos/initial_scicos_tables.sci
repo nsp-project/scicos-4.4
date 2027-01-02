@@ -98,6 +98,7 @@ function [%scicos_pal,%scicos_menu, %scicos_toolbar, %scicos_short, %scicos_help
                        ["Label"               "menuitem"  "scmenu_label"               ""           ""]),
                   ["sep4"                        "separator" ""                     ""     ""],
                   ["Align"                       "menuitem"  "scmenu_align"         ""     ""],
+                  ["Redraw Links"                "menuitem"  "scmenu_reroute_links" ""     ""],
                   ["sep5"                        "separator" ""                     ""     ""],
                   ["Add new block"               "menuitem"  "scmenu_add_new_block" ""     "gtk-add"]);
 
