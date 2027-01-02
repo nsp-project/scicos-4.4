@@ -168,25 +168,6 @@ static int nsp_store_tows_data(tows_data *D,int type, int m, int n, void *data, 
 	  {
 	    M= (NspMatrix *) D->values->objs[D->start];
 	  }
-	D->start++; 
-	if ( D->start == D->time->mn ) 
-	  {
-	    if ( D->infinite == FALSE )
-	      {
-		D->start = 0;
-	      }
-	    else
-	      {
-		if ( nsp_matrix_resize(D->time, 1, D->time->mn + 1024) == FAIL) 
-		  {
-		    return FAIL;
-		  }
-		if ( nsp_cells_resize(D->values, 1, D->values->mn + 1024) == FAIL) 
-		  {
-		    return FAIL;
-		  }
-	      }
-	  }
 	if ( ctype== 'c' ) 
 	  {
 	    int i;
@@ -223,6 +204,28 @@ static int nsp_store_tows_data(tows_data *D,int type, int m, int n, void *data, 
     case SCSUINT16_N:ICREATE(nsp_guint16,guint16);break;
     case SCSUINT32_N:ICREATE(nsp_guint32,guint32);break;
 #undef ICREATE
+    default:
+      return FAIL;
+    }
+  /* next position in the buffer */
+  D->start++;
+  if ( D->start == D->time->mn )
+    {
+      if ( D->infinite == FALSE )
+	{
+	  D->start = 0;
+	}
+      else
+	{
+	  if ( nsp_matrix_resize(D->time, 1, D->time->mn + 1024) == FAIL) 
+	    {
+	      return FAIL;
+	    }
+	  if ( nsp_cells_resize(D->values, 1, D->values->mn + 1024) == FAIL) 
+	    {
+	      return FAIL;
+	    }
+	}
     }
   return OK;
 }
@@ -241,8 +244,8 @@ static int nsp_tows_data_to_toplevel(tows_data *D)
     {
       /* we have less data than the buffer size 
        */
-      if ( nsp_matrix_resize(D->time, 1 ,Max(D->start-1,0) ) == FAIL) goto end;
-      if ( nsp_cells_resize(D->values,1, Max(D->start-1,0))  == FAIL) goto end;
+      if ( nsp_matrix_resize(D->time, 1 ,D->start ) == FAIL) goto end;
+      if ( nsp_cells_resize(D->values,1, D->start)  == FAIL) goto end;
     }
   else
     {
