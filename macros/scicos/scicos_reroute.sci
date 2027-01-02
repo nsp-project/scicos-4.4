@@ -1,9 +1,10 @@
-function [scs_m,failed]=scicos_reroute(scs_m)
+function [scs_m,failed]=scicos_reroute(scs_m,recurse=%t)
 // Draws again the links of a diagram: horizontal and vertical segments which
 // avoid the blocks. The blocks are not moved but the split points are: each
 // signal is a tree, and the splits are put at its branch points. Connections
 // between blocks are not changed. Super blocks are processed too.
-// Implicit links are left unchanged.
+// Implicit links are left unchanged. With recurse=%f super blocks are not
+// entered.
 //
 // failed: number of signals left unchanged because no path was found.
 //
@@ -20,7 +21,7 @@ function [scs_m,failed]=scicos_reroute(scs_m)
     if o.type=='Link' then
       links = [links,k];
     elseif o.type=='Block' then
-      if o.model.sim(1)=='super' && o.gui<>'PAL_f' then
+      if recurse && o.model.sim(1)=='super' && o.gui<>'PAL_f' then
         [sub,f] = scicos_reroute(o.model.rpar);
         o.model.rpar = sub; scs_m.objs(k) = o;
         failed = failed + f;
